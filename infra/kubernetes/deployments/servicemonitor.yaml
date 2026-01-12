@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: raasbridge-orchestrator
+  namespace: raas
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: raasbridge
+  namespaceSelector:
+    matchNames:
+      - raas
+  endpoints:
+    - port: metrics
+      interval: 15s
+      path: /metrics
+      honorLabels: true

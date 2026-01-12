@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+scrape_configs:
+  - job_name: 'raasbridge-orchestrator-local'
+    static_configs:
+      # For local dev: orchestrator running on localhost:9000
+      - targets: ['localhost:9000']
+
+  # Example: if running in Kubernetes without Prometheus Operator, scrape by service
+  - job_name: 'raasbridge-orchestrator-k8s'
+    kubernetes_sd_configs:
+      - role: endpoints
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_service_label_app]
+        regex: 'raasbridge'
+        action: keep

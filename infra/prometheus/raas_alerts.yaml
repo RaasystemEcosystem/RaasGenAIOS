@@ -1,0 +1,29 @@
+groups:
+- name: raasbridge.rules
+  rules:
+  - alert: HighRouteFailureRate
+    expr: increase(raas_route_failures_total[5m]) > 5
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High rate of route failures ({{ $value }})"
+      description: "raas_route_failures_total increased more than 5 in the last 5m."
+
+  - alert: OrchestratorSlowCycle
+    expr: histogram_quantile(0.9, sum(rate(raas_cycle_duration_seconds_bucket[10m])) by (le)) > 30
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Orchestrator cycle latency high"
+      description: "P90 cycle duration > 30s."
+
+  - alert: LowActiveTrades
+    expr: raas_trades_active < 1
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: "No active trades in the last 10m"
+      description: "Check RaasBridge pipeline or market connectivity."

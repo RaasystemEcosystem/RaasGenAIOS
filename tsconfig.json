@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",             // ✅ Modern JS with full async/await support
+    "module": "commonjs",           // ✅ Works for Node
+    "lib": ["ES2022"],              // 🔹 Add this to include Promise, Map, Set, etc.
+    "rootDir": "src",               // ✅ Source folder
+    "outDir": "dist",               // ✅ Compiled output
+    "strict": true,                 // ✅ Type safety
+    "esModuleInterop": true,        // ✅ Smooth imports from CommonJS
+    "skipLibCheck": true,           // ✅ Avoid unnecessary lib errors
+    "forceConsistentCasingInFileNames": true, // 🔹 Recommended for Windows
+    "moduleResolution": "node"      // 🔹 Ensures correct module resolution
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}

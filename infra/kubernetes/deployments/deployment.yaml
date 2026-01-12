@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raasbridge-orchestrator
+  namespace: raas
+  labels:
+    app: raasbridge
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: raasbridge
+  template:
+    metadata:
+      labels:
+        app: raasbridge
+    spec:
+      containers:
+        - name: orchestrator
+          image: <YOUR_REGISTRY>/raasbridge-orchestrator:latest
+          imagePullPolicy: Always
+          env:
+            - name: RAAS_METRICS_PORT
+              value: "9000"
+          ports:
+            - containerPort: 9000
+              name: metrics
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+          livenessProbe:
+            httpGet:
+              path: /metrics
+              port: metrics
+            initialDelaySeconds: 15
+            periodSeconds: 20

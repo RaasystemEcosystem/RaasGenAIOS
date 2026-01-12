@@ -1,0 +1,72 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type":"graph",
+      "title":"Executed / Hybrid / Shadow P&L (cumulative)",
+      "id":1,
+      "datasource":"Prometheus",
+      "targets":[
+        {"expr":"raas_executed_pnl_total","legendFormat":"Executed P&L","refId":"A"},
+        {"expr":"raas_hybrid_pnl_total","legendFormat":"Hybrid P&L","refId":"B"},
+        {"expr":"raas_shadow_pnl_total","legendFormat":"Shadow P&L","refId":"C"}
+      ],
+      "gridPos":{"x":0,"y":0,"w":12,"h":8}
+    },
+    {
+      "type":"stat",
+      "title":"Active Trades",
+      "id":2,
+      "datasource":"Prometheus",
+      "targets":[{"expr":"raas_trades_active","refId":"A"}],
+      "gridPos":{"x":12,"y":0,"w":6,"h":4}
+    },
+    {
+      "type":"graph",
+      "title":"Cycle Duration (seconds)",
+      "id":3,
+      "datasource":"Prometheus",
+      "targets":[{"expr":"histogram_quantile(0.90, sum(rate(raas_cycle_duration_seconds_bucket[5m])) by (le))","refId":"A"}],
+      "gridPos":{"x":12,"y":4,"w":6,"h":4}
+    },
+    {
+      "type":"stat",
+      "title":"Route Failures (total)",
+      "id":4,
+      "datasource":"Prometheus",
+      "targets":[{"expr":"raas_route_failures_total","refId":"A"}],
+      "gridPos":{"x":12,"y":8,"w":6,"h":4}
+    },
+    {
+      "type":"graph",
+      "title":"Trades / Cycle (count)",
+      "id":5,
+      "datasource":"Prometheus",
+      "targets":[{"expr":"increase(raas_trades_total[5m])","refId":"A"}],
+      "gridPos":{"x":0,"y":8,"w":12,"h":4}
+    },
+    {
+      "type":"graph",
+      "title":"Arbitrage Alerts",
+      "id":6,
+      "datasource":"Prometheus",
+      "targets":[{"expr":"increase(raas_arbitrage_alerts_total[5m])","refId":"A"}],
+      "gridPos":{"x":0,"y":12,"w":12,"h":4}
+    }
+  ],
+  "schemaVersion": 27,
+  "style":"dark",
+  "tags": ["raas","raasbridge","monitoring"],
+  "templating":{"list":[]},
+  "time":{"from":"now-6h","to":"now"},
+  "timepicker":{},
+  "timezone":"browser",
+  "title":"RaasBridge - Orchestrator Overview",
+  "uid":null,
+  "version":1
+}
